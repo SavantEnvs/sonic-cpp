@@ -1,0 +1,11 @@
+project: savantenvs/sonic-cpp
+target: fuzz_schema_diff
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_schema_diff/testsuite
+
+cmds:
+  - cmd: /mayhem/output/fuzz_schema_diff
+    libfuzzer: true
+    timeout: 5

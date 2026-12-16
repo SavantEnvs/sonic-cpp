@@ -1,0 +1,11 @@
+project: savantenvs/sonic-cpp
+target: fuzz_jsonpath
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_jsonpath/testsuite
+
+cmds:
+  - cmd: /mayhem/output/fuzz_jsonpath
+    libfuzzer: true
+    timeout: 5

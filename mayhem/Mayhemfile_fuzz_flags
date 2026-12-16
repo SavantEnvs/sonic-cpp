@@ -1,0 +1,11 @@
+project: savantenvs/sonic-cpp
+target: fuzz_flags
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_flags/testsuite
+
+cmds:
+  - cmd: /mayhem/output/fuzz_flags
+    libfuzzer: true
+    timeout: 5
